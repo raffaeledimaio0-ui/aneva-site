@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ANEVA — Adattogeni formulati in Italia per professionisti creativi. Calma, focus, energia ogni giorno.">
+  <title>ANEVA — Ritrova il tuo ritmo.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ── RESET ─────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    /* ── TOKENS ────────────────────────────────── */
+    :root {
+      --bg:        #111A0E;
+      --bg-surface:#1C2E18;
+      --bg-card:   #162512;
+      --accent:    #8FCC6A;
+      --accent-dim:#4A7A3A;
+      --text:      #F0EDE4;
+      --text-sec:  #A8B89E;
+      --text-muted:#5A7A4A;
+      --border:    rgba(143,204,106,0.12);
+      --serif:     'Cormorant Garamond', Georgia, serif;
+      --sans:      'DM Sans', system-ui, sans-serif;
+      --max:       1140px;
+      --radius:    6px;
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ── BASE ──────────────────────────────────── */
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    section { padding: 100px 0; }
+    section:first-of-type { padding-top: 0; }
+
+    /* ── UTILITY ───────────────────────────────── */
+    .eyebrow {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .display {
+      font-family: var(--serif);
+      font-size: clamp(40px, 6vw, 80px);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .h2 {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 56px);
+      font-weight: 300;
+      line-height: 1.1;
+    }
+
+    .h3 {
+      font-family: var(--serif);
+      font-size: clamp(22px, 2.5vw, 32px);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .body-lg {
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--text-sec);
+    }
+
+    .body {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-sec);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── BUTTONS ───────────────────────────────── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: var(--bg);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .btn-primary:hover { background: #a0de7a; transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text-sec);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      padding: 14px 0;
+      border: none;
+      cursor: pointer;
+      transition: color var(--transition);
+    }
+    .btn-ghost:hover { color: var(--text); }
+
+    /* ── NAV ───────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0 32px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background var(--transition), border-color var(--transition);
+      border-bottom: 1px solid transparent;
+    }
+
+    nav.scrolled {
+      background: rgba(17, 26, 14, 0.96);
+      backdrop-filter: blur(12px);
+      border-color: var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo svg { height: 28px; width: auto; }
+
+    .nav-wordmark {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-sec);
+      letter-spacing: 0.04em;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(143,204,106,0.3);
+      padding: 8px 20px;
+      border-radius: var(--radius);
+      transition: all var(--transition);
+    }
+    .nav-cta:hover {
+      background: rgba(143,204,106,0.08);
+      border-color: var(--accent);
+    }
+
+    .nav-mobile { display: none; }
+
+    /* ── HERO ──────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 50%, rgba(143,204,106,0.05) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(74,122,58,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .hero-content {}
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(143,204,106,0.2);
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 32px;
+    }
+
+    .hero-badge-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(44px, 5.5vw, 80px);
+      font-weight: 300;
+      line-height: 1.0;
+      margin-bottom: 28px;
+      color: var(--text);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--text-sec);
+      max-width: 480px;
+      margin-bottom: 44px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .proof-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .proof-num {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--text);
+    }
+
+    .proof-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .proof-sep {
+      width: 1px;
+      height: 36px;
+      background: var(--border);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .product-circle {
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .product-circle::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      border-radius: 50%;
+      border: 1px solid rgba(143,204,106,0.06);
+    }
+
+    .product-circle::after {
+      content: '';
+      position: absolute;
+      inset: -40px;
+      border-radius: 50%;
+      border: 1px solid rgba(143,204,106,0.03);
+    }
+
+    .product-tin {
+      width: 200px;
+      height: 200px;
+      position: relative;
+    }
+
+    /* SVG product illustration */
+    .hero-orbit {
+      position: absolute;
+      inset: -60px;
+      border-radius: 50%;
+      border: 1px dashed rgba(143,204,106,0.08);
+      animation: orbit 20s linear infinite;
+    }
+
+    @keyframes orbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .orbit-dot {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.6;
+    }
+
+    /* ── PROBLEMA ──────────────────────────────── */
+    #problema {
+      padding: 120px 0;
+      background: var(--bg-surface);
+    }
+
+    .problema-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .problema-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .problema-title {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 54px);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 32px;
+    }
+
+    .problema-body {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-sec);
+    }
+
+    .problema-body p { margin-bottom: 20px; }
+    .problema-body p:last-child { margin-bottom: 0; }
+
+    .symptoms {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .symptom {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .symptom-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(143,204,106,0.08);
+      border: 1px solid rgba(143,204,106,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    .symptom-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .symptom-text span {
+      font-size: 13px;
+      color: var(--text-sec);
+    }
+
+    /* ── SOLUZIONE ─────────────────────────────── */
+    #soluzione {
+      padding: 120px 0;
+      text-align: center;
+    }
+
+    .sol-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .sol-title {
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 28px;
+    }
+
+    .sol-title em { font-style: italic; color: var(--accent); }
+
+    .sol-body {
+      font-size: 18px;
+      line-height: 1.8;
+      color: var(--text-sec);
+      margin-bottom: 60px;
+    }
+
+    .sol-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 60px;
+    }
+
+    .pillar {
+      background: var(--bg);
+      padding: 36px 28px;
+      text-align: left;
+    }
+
+    .pillar-num {
+      font-family: var(--serif);
+      font-size: 42px;
+      font-weight: 300;
+      color: rgba(143,204,106,0.2);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .pillar-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .pillar-body {
+      font-size: 13px;
+      color: var(--text-sec);
+      line-height: 1.65;
+    }
+
+    /* ── INGREDIENTI ───────────────────────────── */
+    #ingredienti {
+      padding: 120px 0;
+      background: var(--bg-surface);
+    }
+
+    .ing-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+      margin-bottom: 64px;
+    }
+
+    .ing-title { font-family: var(--serif); font-size: clamp(32px, 4vw, 52px); font-weight: 300; line-height: 1.1; }
+
+    .ing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      background: rgba(143,204,106,0.06);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .ing-card {
+      background: var(--bg-card);
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ing-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 60px;
+      background: var(--accent);
+      border-radius: 0 2px 2px 0;
+      opacity: 0;
+      transition: opacity 0.3s, height 0.3s;
+    }
+
+    .ing-card:hover::before { opacity: 1; height: 100%; }
+
+    .ing-dose {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .ing-name {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 400;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .ing-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .ing-body {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-sec);
+      margin-bottom: 20px;
+    }
+
+    .ing-benefit {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .ing-benefit::before {
+      content: '';
+      width: 16px; height: 1px;
+      background: var(--accent);
+    }
+
+    /* ── COME FUNZIONA ─────────────────────────── */
+    #come-funziona {
+      padding: 120px 0;
+    }
+
+    .cf-header { text-align: center; margin-bottom: 80px; }
+    .cf-title { font-family: var(--serif); font-size: clamp(32px, 4vw, 52px); font-weight: 300; margin-bottom: 20px; }
+    .cf-sub { font-size: 17px; color: var(--text-sec); max-width: 500px; margin: 0 auto; line-height: 1.7; }
+
+    .cf-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      position: relative;
+    }
+
+    .cf-steps::before {
+      content: '';
+      position: absolute;
+      top: 24px;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .cf-step { text-align: center; position: relative; }
+
+    .cf-step-num {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--accent);
+      position: relative;
+      z-index: 1;
+    }
+
+    .cf-step-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .cf-step-body {
+      font-size: 13px;
+      color: var(--text-sec);
+      line-height: 1.65;
+    }
+
+    /* ── TESTIMONIAL ───────────────────────────── */
+    #testimonial {
+      padding: 120px 0;
+      background: var(--bg-surface);
+    }
+
+    .test-header { text-align: center; margin-bottom: 64px; }
+    .test-title { font-family: var(--serif); font-size: clamp(28px, 3.5vw, 44px); font-weight: 300; }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .test-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      position: relative;
+    }
+
+    .test-quote-mark {
+      font-family: var(--serif);
+      font-size: 64px;
+      line-height: 0.8;
+      color: rgba(143,204,106,0.15);
+      margin-bottom: 20px;
+    }
+
+    .test-text {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1.55;
+      font-style: italic;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+
+    .test-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .test-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .test-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .test-role {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .test-stars {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    /* ── PRICING ───────────────────────────────── */
+    #acquista {
+      padding: 120px 0;
+    }
+
+    .pricing-header { text-align: center; margin-bottom: 64px; }
+    .pricing-title { font-family: var(--serif); font-size: clamp(32px, 4vw, 52px); font-weight: 300; margin-bottom: 16px; }
+    .pricing-sub { font-size: 17px; color: var(--text-sec); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .pricing-card {
+      background: var(--bg);
+      padding: 44px 36px;
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      background: var(--bg-surface);
+    }
+
+    .pricing-badge {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--accent);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+
+    .pricing-label {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .pricing-price {
+      font-family: var(--serif);
+      font-size: 52px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .pricing-period {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 36px;
+    }
+
+    .pricing-features li {
+      font-size: 14px;
+      color: var(--text-sec);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pricing-features li::before {
+      content: '✓';
+      color: var(--accent);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-pricing {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px;
+      border-radius: var(--radius);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      letter-spacing: 0.04em;
+      border: none;
+    }
+
+    .btn-pricing-primary {
+      background: var(--accent);
+      color: var(--bg);
+    }
+    .btn-pricing-primary:hover { background: #a0de7a; }
+
+    .btn-pricing-ghost {
+      background: transparent;
+      color: var(--text-sec);
+      border: 1px solid var(--border);
+    }
+    .btn-pricing-ghost:hover { border-color: var(--accent); color: var(--text); }
+
+    .pricing-note {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ── CTA FINALE ────────────────────────────── */
+    #cta-finale {
+      padding: 120px 0;
+      background: var(--bg-surface);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #cta-finale::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(143,204,106,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-eyebrow { margin-bottom: 24px; }
+
+    .cta-title {
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 68px);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .cta-title em { font-style: italic; color: var(--accent); }
+
+    .cta-sub {
+      font-size: 17px;
+      color: var(--text-sec);
+      max-width: 480px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+    }
+
+    /* ── FOOTER ────────────────────────────────── */
+    footer {
+      padding: 60px 0 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand-name {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .footer-brand-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .footer-col-title {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-sec);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-legal a { font-size: 12px; color: var(--text-muted); transition: color var(--transition); }
+    .footer-legal a:hover { color: var(--text-sec); }
+
+    /* ── SCROLL ANIMATIONS ─────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── RESPONSIVE ────────────────────────────── */
+    @media (max-width: 900px) {
+      section { padding: 72px 0; }
+      .container { padding: 0 20px; }
+      nav { padding: 0 20px; }
+
+      .nav-links { display: none; }
+      .nav-mobile { display: flex; }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding: 0 20px;
+      }
+
+      .hero-visual { display: none; }
+
+      .problema-grid { grid-template-columns: 1fr; gap: 48px; }
+      .ing-header { grid-template-columns: 1fr; gap: 24px; }
+      .ing-grid { grid-template-columns: 1fr; }
+      .sol-pillars { grid-template-columns: 1fr; }
+      .cf-steps { grid-template-columns: 1fr 1fr; }
+      .cf-steps::before { display: none; }
+      .test-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; background: transparent; gap: 16px; }
+      .pricing-card { border: 1px solid var(--border); border-radius: var(--radius); }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .hero-proof { flex-wrap: wrap; gap: 24px; }
+    }
+
+    @media (max-width: 560px) {
+      .cf-steps { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ─────────────────────────────────── -->
+  <nav id="main-nav">
+    <a href="#" class="nav-logo" aria-label="ANEVA home">
+      <svg viewBox="0 0 120 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Botanical mark small -->
+        <line x1="6" y1="24" x2="6" y2="14" stroke="#8FCC6A" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse cx="6" cy="11.5" rx="2.5" ry="3.5" fill="none" stroke="#8FCC6A" stroke-width="1.2" transform="rotate(-10 6 11.5)"/>
+        <line x1="11" y1="24" x2="11" y2="7" stroke="#8FCC6A" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse cx="11" cy="4.5" rx="3" ry="4" fill="none" stroke="#8FCC6A" stroke-width="1.2"/>
+        <path d="M11 14 Q16 11.5 15 8 Q11 9.5 11 14" fill="#8FCC6A" opacity="0.5"/>
+        <line x1="16" y1="24" x2="16" y2="11" stroke="#8FCC6A" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse cx="16" cy="8.5" rx="2.5" ry="3.5" fill="none" stroke="#8FCC6A" stroke-width="1.2" transform="rotate(8 16 8.5)"/>
+        <line x1="3" y1="24" x2="19" y2="24" stroke="#8FCC6A" stroke-width="0.8" stroke-linecap="round" opacity="0.4"/>
+        <!-- Wordmark -->
+        <text x="26" y="20" font-family="Georgia, serif" font-size="16" font-weight="400" letter-spacing="4" fill="#F0EDE4">ANEVA</text>
+      </svg>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#ingredienti">Formula</a></li>
+      <li><a href="#come-funziona">Come funziona</a></li>
+      <li><a href="#testimonial">Storie</a></li>
+      <li><a href="#acquista">Acquista</a></li>
+    </ul>
+
+    <a href="#acquista" class="nav-cta">Inizia adesso →</a>
+  </nav>
+
+  <!-- ── HERO ────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Formulato in Italia · Disponibile ora
+        </div>
+
+        <h1 class="hero-title">
+          Ritrova<br>
+          il tuo <em>ritmo</em><br>
+          naturale.
+        </h1>
+
+        <p class="hero-sub">
+          ANEVA è il blend quotidiano di adattogeni per professionisti creativi.
+          Calma mentale, focus sostenuto, energia genuina — ogni giorno, senza compromessi.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#acquista" class="btn-primary">
+            Inizia con ANEVA
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8H13M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#ingredienti" class="btn-ghost">
+            Scopri la formula
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M7 2v10M2 7l5 5 5-5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero-proof">
+          <div class="proof-stat">
+            <span class="proof-num">2.400+</span>
+            <span class="proof-label">creativi italiani</span>
+          </div>
+          <div class="proof-sep"></div>
+          <div class="proof-stat">
+            <span class="proof-num">97%</span>
+            <span class="proof-label">rinnova il primo mese</span>
+          </div>
+          <div class="proof-sep"></div>
+          <div class="proof-stat">
+            <span class="proof-num">4</span>
+            <span class="proof-label">ingredienti certificati</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="product-circle">
+          <div class="hero-orbit"><div class="orbit-dot"></div></div>
+          <!-- Product Tin SVG -->
+          <svg width="200" height="220" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Tin body -->
+            <rect x="40" y="50" width="120" height="140" rx="12" fill="#1C2E18"/>
+            <rect x="40" y="50" width="120" height="140" rx="12" stroke="rgba(143,204,106,0.2)" stroke-width="1"/>
+            <!-- Tin lid -->
+            <rect x="34" y="36" width="132" height="28" rx="10" fill="#162512"/>
+            <rect x="34" y="36" width="132" height="28" rx="10" stroke="rgba(143,204,106,0.3)" stroke-width="1"/>
+            <!-- Botanical mark on tin -->
+            <line x1="88" y1="120" x2="88" y2="100" stroke="#8FCC6A" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse cx="88" cy="96" rx="4" ry="5.5" fill="none" stroke="#8FCC6A" stroke-width="1.5" transform="rotate(-10 88 96)"/>
+            <line x1="100" y1="120" x2="100" y2="88" stroke="#8FCC6A" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse cx="100" cy="83" rx="5" ry="6.5" fill="none" stroke="#8FCC6A" stroke-width="1.5"/>
+            <path d="M100 104 Q112 100 110 92 Q100 95 100 104" fill="#8FCC6A" opacity="0.5"/>
+            <line x1="112" y1="120" x2="112" y2="96" stroke="#8FCC6A" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse cx="112" cy="92" rx="4" ry="5.5" fill="none" stroke="#8FCC6A" stroke-width="1.5" transform="rotate(8 112 92)"/>
+            <line x1="82" y1="120" x2="118" y2="120" stroke="#8FCC6A" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+            <!-- Brand name on tin -->
+            <text x="100" y="150" font-family="Georgia, serif" font-size="16" font-weight="400" letter-spacing="5" fill="#F0EDE4" text-anchor="middle">ANEVA</text>
+            <text x="100" y="165" font-family="Arial, sans-serif" font-size="7" letter-spacing="2.5" fill="#A8B89E" text-anchor="middle">DAILY BLEND</text>
+            <!-- Shine -->
+            <rect x="44" y="54" width="4" height="80" rx="2" fill="rgba(240,237,228,0.04)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── IL PROBLEMA ──────────────────────────── -->
+  <section id="problema">
+    <div class="container">
+      <div class="problema-grid">
+        <div class="reveal">
+          <p class="problema-label">Il punto di partenza</p>
+          <h2 class="problema-title">
+            Hai tutto quello che ti serve.<br>
+            Ma la testa non si connette.
+          </h2>
+          <div class="problema-body">
+            <p>Il cursore lampeggia. Il brief è davanti a te. Le notifiche si accumulano. Hai bevuto il terzo caffè ma non è cambiato niente — anzi, sei più teso di prima.</p>
+            <p>Non è stanchezza. È rumore. Troppo cortisolo, troppe interruzioni, troppa pressione. Il tuo sistema nervoso è in modalità difensiva quando tu hai bisogno di essere in modalità creativa.</p>
+            <p>ANEVA esiste per questo momento.</p>
+          </div>
+        </div>
+
+        <div class="symptoms reveal reveal-delay-2">
+          <div class="symptom">
+            <div class="symptom-icon">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M8 5v4M8 11v.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="symptom-text">
+              <strong>Difficoltà a entrare nel flusso</strong>
+              <span>Ci vuole troppo tempo per iniziare davvero a lavorare bene.</span>
+            </div>
+          </div>
+          <div class="symptom">
+            <div class="symptom-icon">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 2C4.7 2 2 4.7 2 8s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6z" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="symptom-text">
+              <strong>Picchi e crolli di energia</strong>
+              <span>Esplosioni di caffeina seguite da pomeriggi vuoti.</span>
+            </div>
+          </div>
+          <div class="symptom">
+            <div class="symptom-icon">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2 8h2M12 8h2M8 2v2M8 12v2M4.1 4.1l1.4 1.4M10.5 10.5l1.4 1.4M4.1 11.9l1.4-1.4M10.5 5.5l1.4-1.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="symptom-text">
+              <strong>Ansia da performance</strong>
+              <span>Il lavoro creativo richiede presenza. L'ansia la toglie.</span>
+            </div>
+          </div>
+          <div class="symptom">
+            <div class="symptom-icon">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8c0-2.8 2.2-5 5-5s5 2.2 5 5v1H3V8z" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M5 9v3M11 9v3M7 12h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="symptom-text">
+              <strong>Stanchezza mentale cronica</strong>
+              <span>Finisci la giornata svuotato, anche senza aver "fatto molto".</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SOLUZIONE ────────────────────────────── -->
+  <section id="soluzione">
+    <div class="container">
+      <div class="sol-inner">
+        <p class="eyebrow reveal">La risposta di ANEVA</p>
+        <h2 class="sol-title reveal reveal-delay-1">Non più veloce.<br>Più <em>te stesso</em>.</h2>
+        <p class="sol-body reveal reveal-delay-2">
+          ANEVA non promette produttività massimizzata o performance da atleta. Promette qualcosa di più difficile da misurare e più facile da sentire: il tuo ritmo naturale. Quello che hai quando stai davvero bene.
+        </p>
+
+        <div class="sol-pillars reveal reveal-delay-3">
+          <div class="pillar">
+            <div class="pillar-num">01</div>
+            <div class="pillar-title">Ingredienti reali</div>
+            <div class="pillar-body">Quattro adattogeni in dosi clinicamente significative. Niente filler, niente magia. Quello che c'è scritto è quello che c'è.</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">02</div>
+            <div class="pillar-title">Formulato in Italia</div>
+            <div class="pillar-body">Prodotto in uno stabilimento certificato GMP. Ogni lotto è testato da laboratorio terzo prima di uscire.</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">03</div>
+            <div class="pillar-title">Un prodotto. Fatto bene.</div>
+            <div class="pillar-body">Non una linea di 40 SKU. Un blend. Studiato, testato, migliorato. La semplicità è un atto di rispetto verso chi compra.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── INGREDIENTI ──────────────────────────── -->
+  <section id="ingredienti">
+    <div class="container">
+      <div class="ing-header">
+        <div class="reveal">
+          <p class="eyebrow">La formula</p>
+          <h2 class="ing-title">Quattro ingredienti.<br>Un unico obiettivo.</h2>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <p class="body-lg">Ogni componente ha un ruolo preciso. Lavorano in sinergia — non sommandosi, ma moltiplicandosi.</p>
+        </div>
+      </div>
+
+      <div class="ing-grid reveal">
+        <div class="ing-card">
+          <p class="ing-dose">600mg · Patentata KSM-66®</p>
+          <h3 class="ing-name">Ashwagandha</h3>
+          <p class="ing-sub">Withania somnifera</p>
+          <p class="ing-body">L'adattogeno per eccellenza. Abbassa il cortisolo, regola la risposta allo stress, aiuta il sistema nervoso a tornare in uno stato di calma attiva — non sonnolenza, calma. La variante KSM-66® è la più studiata e concentrata disponibile.</p>
+          <span class="ing-benefit">Calma senza torpore</span>
+        </div>
+
+        <div class="ing-card">
+          <p class="ing-dose">500mg · Estratto 8:1</p>
+          <h3 class="ing-name">Lion's Mane</h3>
+          <p class="ing-sub">Hericium erinaceus</p>
+          <p class="ing-body">Il fungo della lucidità mentale. Stimola la produzione di NGF (Nerve Growth Factor), supporta la neuroplasticità e la chiarezza cognitiva. Gli studi più recenti lo associano a migliori prestazioni creative e memoria di lavoro.</p>
+          <span class="ing-benefit">Lucidità e creatività</span>
+        </div>
+
+        <div class="ing-card">
+          <p class="ing-dose">300mg · 3% Rosavine</p>
+          <h3 class="ing-name">Rhodiola Rosea</h3>
+          <p class="ing-sub">Rhodiola rosea extract</p>
+          <p class="ing-body">La radice degli adattogeni siberiani. Combatte la fatica mentale cronica, aumenta la resistenza psicologica, migliora l'umore. Non uno spike di energia — un'onda lunga e sostenuta che dura tutto il giorno.</p>
+          <span class="ing-benefit">Energia sostenuta</span>
+        </div>
+
+        <div class="ing-card">
+          <p class="ing-dose">200mg · Pura al 99%</p>
+          <h3 class="ing-name">L-Teanina</h3>
+          <p class="ing-sub">L-Theanine</p>
+          <p class="ing-body">L'aminoacido del tè verde che produce onde alpha nel cervello — lo stato associato alla presenza rilassata e al pensiero creativo. In sinergia con la caffeina del tuo caffè mattutino, elimina l'ansia da stimolante mantenendo il focus.</p>
+          <span class="ing-benefit">Focus senza ansia</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── COME FUNZIONA ────────────────────────── -->
+  <section id="come-funziona">
+    <div class="container">
+      <div class="cf-header reveal">
+        <p class="eyebrow">Il rituale quotidiano</p>
+        <h2 class="cf-title">Come si usa ANEVA</h2>
+        <p class="cf-sub">Una misura ogni mattina. Semplice, integrabile, efficace.</p>
+      </div>
+
+      <div class="cf-steps">
+        <div class="cf-step reveal reveal-delay-1">
+          <div class="cf-step-num">1</div>
+          <h3 class="cf-step-title">Apri ANEVA</h3>
+          <p class="cf-step-body">Un misurino da 5g nella tua bevanda mattutina preferita — acqua, caffè, latte vegetale.</p>
+        </div>
+        <div class="cf-step reveal reveal-delay-2">
+          <div class="cf-step-num">2</div>
+          <h3 class="cf-step-title">Mescola</h3>
+          <p class="cf-step-body">Si scioglie in 20 secondi. Sapore neutro con note leggermente terrose. Non altera il gusto del caffè.</p>
+        </div>
+        <div class="cf-step reveal reveal-delay-3">
+          <div class="cf-step-num">3</div>
+          <h3 class="cf-step-title">Inizia la giornata</h3>
+          <p class="cf-step-body">Gli adattogeni non agiscono in modo acuto. Costruiscono una risposta cumulativa — meglio ogni giorno.</p>
+        </div>
+        <div class="cf-step reveal reveal-delay-4">
+          <div class="cf-step-num">4</div>
+          <h3 class="cf-step-title">Dopo 2–4 settimane</h3>
+          <p class="cf-step-body">La maggior parte delle persone nota la differenza attorno alla seconda settimana. Il ritmo torna naturale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── TESTIMONIAL ──────────────────────────── -->
+  <section id="testimonial">
+    <div class="container">
+      <div class="test-header reveal">
+        <p class="eyebrow">Chi usa ANEVA</p>
+        <h2 class="test-title">Non te lo promettiamo noi.<br>Te lo raccontano loro.</h2>
+      </div>
+
+      <div class="test-grid">
+        <div class="test-card reveal reveal-delay-1">
+          <div class="test-stars">★★★★★</div>
+          <div class="test-quote-mark">"</div>
+          <p class="test-text">Ho smesso di cercare produttività. Cerco presenza. ANEVA mi ha aiutato a fare quella differenza — non nei KPI, nella qualità di quello che creo.</p>
+          <div class="test-author">
+            <div class="test-avatar">M</div>
+            <div>
+              <div class="test-name">Marco Ferrara</div>
+              <div class="test-role">Creative Director, Milano</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="test-card reveal reveal-delay-2">
+          <div class="test-stars">★★★★★</div>
+          <div class="test-quote-mark">"</div>
+          <p class="test-text">Non mi aspettavo che un integratore potesse cambiare il modo in cui mi siedo alla scrivania. Ma dopo tre settimane con ANEVA, la mattina è diversa. Più pulita.</p>
+          <div class="test-author">
+            <div class="test-avatar">S</div>
+            <div>
+              <div class="test-name">Sofia Mancini</div>
+              <div class="test-role">Founder, Studio Mancini</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="test-card reveal reveal-delay-3">
+          <div class="test-stars">★★★★★</div>
+          <div class="test-quote-mark">"</div>
+          <p class="test-text">Ho provato tutto — nootropici americani, adattogeni ayurvedici, stack complicatissimi. ANEVA è la prima cosa che continuo a comprare. Funziona. Fine.</p>
+          <div class="test-author">
+            <div class="test-avatar">L</div>
+            <div>
+              <div class="test-name">Luca Bernardi</div>
+              <div class="test-role">Senior UX Designer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRICING ──────────────────────────────── -->
+  <section id="acquista">
+    <div class="container">
+      <div class="pricing-header reveal">
+        <p class="eyebrow">Inizia adesso</p>
+        <h2 class="pricing-title">Scegli il tuo piano</h2>
+        <p class="pricing-sub">Spedizione gratuita in tutta Italia. Disdici quando vuoi.</p>
+      </div>
+
+      <div class="pricing-grid reveal">
+        <div class="pricing-card">
+          <p class="pricing-label">Una tantum</p>
+          <p class="pricing-price">€59</p>
+          <p class="pricing-period">Per barattolo · 30 dosi</p>
+          <ul class="pricing-features">
+            <li>ANEVA Daily Blend 150g</li>
+            <li>Spedizione gratuita</li>
+            <li>Accesso alla guida rituale</li>
+          </ul>
+          <button class="btn-pricing btn-pricing-ghost">Acquista una volta</button>
+        </div>
+
+        <div class="pricing-card featured">
+          <span class="pricing-badge">Più scelto</span>
+          <p class="pricing-label">Mensile</p>
+          <p class="pricing-price">€49</p>
+          <p class="pricing-period">Al mese · Rinnovo automatico</p>
+          <ul class="pricing-features">
+            <li>ANEVA Daily Blend 150g</li>
+            <li>Spedizione gratuita ogni mese</li>
+            <li>Guida rituale + tracking</li>
+            <li>Priorità sulle nuove formule</li>
+          </ul>
+          <button class="btn-pricing btn-pricing-primary">Abbonati a €49/mese →</button>
+        </div>
+
+        <div class="pricing-card">
+          <p class="pricing-label">Trimestrale</p>
+          <p class="pricing-price">€42</p>
+          <p class="pricing-period">Al mese · €126 ogni 3 mesi</p>
+          <ul class="pricing-features">
+            <li>3× ANEVA Daily Blend 150g</li>
+            <li>Spedizione gratuita</li>
+            <li>Guida rituale + tracking</li>
+            <li>Accesso early ai nuovi prodotti</li>
+            <li>Consulenza personalizzata</li>
+          </ul>
+          <button class="btn-pricing btn-pricing-ghost">Scegli il trimestrale</button>
+        </div>
+      </div>
+
+      <p class="pricing-note reveal">Soddisfatto o rimborsato entro 30 giorni. Nessuna domanda.</p>
+    </div>
+  </section>
+
+  <!-- ── CTA FINALE ───────────────────────────── -->
+  <section id="cta-finale">
+    <div class="container">
+      <p class="eyebrow cta-eyebrow reveal">ANEVA · Adattogeni Formula IT</p>
+      <h2 class="cta-title reveal reveal-delay-1">Il tuo lavoro migliore<br>inizia da <em>qui</em>.</h2>
+      <p class="cta-sub reveal reveal-delay-2">Non da un nuovo tool, non da un corso online. Da un sistema nervoso che ti supporta invece di frenarsi.</p>
+      <a href="#acquista" class="btn-primary reveal reveal-delay-3">
+        Inizia con ANEVA
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8H13M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ───────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand-name">ANEVA</div>
+          <p class="footer-brand-desc">Adattogeni formulati in Italia per professionisti creativi. Cura genuina, ogni giorno.</p>
+        </div>
+        <div>
+          <p class="footer-col-title">Prodotto</p>
+          <ul class="footer-links">
+            <li><a href="#ingredienti">La formula</a></li>
+            <li><a href="#come-funziona">Come funziona</a></li>
+            <li><a href="#acquista">Acquista</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Brand</p>
+          <ul class="footer-links">
+            <li><a href="#">La nostra storia</a></li>
+            <li><a href="#">Sostenibilità</a></li>
+            <li><a href="#">Certificazioni</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Supporto</p>
+          <ul class="footer-links">
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Spedizioni</a></li>
+            <li><a href="#">Contatti</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 ANEVA — Tutti i diritti riservati</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Cookie</a>
+          <a href="#">Termini</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav on scroll
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
